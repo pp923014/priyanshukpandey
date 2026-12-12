@@ -8,7 +8,7 @@ export const createUser = async (req,res)=>{
         // find user
         const existingUser = await User.findOne({email});
         if(existingUser){
-            return res.status(409).jsone({
+            return res.status(409).json({
                 message: `user already exist with this email id: ${email}`
             });
         }
@@ -19,7 +19,7 @@ export const createUser = async (req,res)=>{
         });
         const token = generateToken(user._id, user.role);
         setTokenCookie(res, token);
-        res.status(201).json({message:"user created"});
+        res.status(201).json({message:"user created", token});
     } catch (error) {
         
     }
