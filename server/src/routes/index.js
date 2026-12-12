@@ -1,5 +1,5 @@
 import express from 'express';
-
+import userRoute from './user.routes.js';
 const router=express.Router();
 
 router.get('/health', (req, res) => {
@@ -8,5 +8,5 @@ router.get('/health', (req, res) => {
         message: 'API is running successfully'
     });
 });
-
+router.use('/users', userRoute)
 export default router;
