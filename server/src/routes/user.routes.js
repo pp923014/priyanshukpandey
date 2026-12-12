@@ -1,9 +1,10 @@
 import express from 'express';
-import {createUser, getUser} from '../controller/user.controller.js';
+import {createUser, getUsers, login} from '../controller/user.controller.js';
 import { isAuthenticated, isAuthorized } from '../middleware/auth.middleware.js';
 const app=express.Router();
 
-app.get('/',isAuthenticated,isAuthorized('Admin'), getUser);
+app.get('/',isAuthenticated,isAuthorized('admin'), getUsers);
 app.post('/', createUser);
+app.post('/login', login)
 
 export default app;
